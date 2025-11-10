@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In - FreshFold Laundry</title>
+  <link rel="stylesheet" href="stylesheet.css" />
+  <style>
+    /* Login Page Specific Styles */
+    .auth-hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0c7b93 0%, #095b6d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 1rem 3rem; /* leave space for fixed header */
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .auth-card-header {
+      padding: 2rem 2rem 1rem;
+      text-align: center;
+    }
+
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+      color: #0c7b93;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .auth-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 0.35rem;
+    }
+
+    .auth-subtitle {
+      color: #6c757d;
+      font-size: 0.95rem;
+    }
+
+    .auth-card-body {
+      padding: 1.5rem 2rem 2rem;
+    }
+
+    .auth-field {
+      margin-bottom: 1rem;
+    }
+
+    .auth-field label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.25s ease;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .auth-input:focus {
+      outline: none;
+      border-color: #0c7b93;
+    }
+
+    .auth-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0.25rem 0 1rem;
+    }
+
+    .auth-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .auth-link {
+      color: #0c7b93;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .auth-link:hover { text-decoration: underline; }
+
+    .auth-button {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0c7b93 0%, #095b6d 100%);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 12px 24px rgba(12, 123, 147, 0.25);
+    }
+
+    .auth-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 28px rgba(12, 123, 147, 0.33);
+    }
+
+    .auth-divider {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      color: #999;
+      font-size: 0.9rem;
+      margin: 1.25rem 0 0.75rem;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      height: 1px;
+      background: #e9ecef;
+      display: block;
+    }
+
+    .auth-footer {
+      text-align: center;
+      padding: 0.5rem 2rem 2rem;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .auth-footer a { color: #0c7b93; font-weight: 700; text-decoration: none; }
+    .auth-footer a:hover { text-decoration: underline; }
+
+    /* Compact spacing on very small devices */
+    @media (max-width: 420px) {
+      .auth-card { border-radius: 12px; }
+      .auth-card-header { padding: 1.5rem 1.25rem 0.75rem; }
+      .auth-card-body { padding: 1rem 1.25rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header>
+    <nav>
+      <a href="index.html" class="logo">FreshFold Laundry</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="auth-start"><a href="log in.html">Log In</a></li>
+        <li><a href="Sign Up.html">Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Login Section -->
+  <main class="auth-hero">
+    <section class="auth-card" aria-label="Login form">
+      <div class="auth-card-header">
+        <div class="auth-brand">🧺 FreshFold Laundry</div>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Log in to manage your orders and profile</p>
+      </div>
+
+      <form class="auth-card-body" action="#" method="post">
+        <div class="auth-field">
+          <label for="email">Email</label>
+          <input class="auth-input" type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input class="auth-input" type="password" id="password" name="password" placeholder="Your password" required />
+        </div>
+
+        <div class="auth-row">
+          <label class="auth-checkbox">
+            <input type="checkbox" name="remember" />
+            <span>Remember me</span>
+          </label>
+          <a class="auth-link" href="#">Forgot password?</a>
+        </div>
+
+        <button class="auth-button" type="submit">Log In</button>
+
+        <div class="auth-divider">or</div>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account?
+        <a href="Sign Up.html">Create an account</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 FreshFold Laundry. All rights reserved.</p>
+  </footer>
+</body>
+</html>
